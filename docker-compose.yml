@@ -1,0 +1,25 @@
+services:
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "6379:6379"
+
+  mock-upstream:
+    build: .
+    command: uvicorn app.mock_upstream:app --host 0.0.0.0 --port 8001
+    ports:
+      - "8001:8001"
+
+  sentinelgate:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      - UPSTREAM_URL=http://mock-upstream:8001
+      - REDIS_URL=redis://redis:6379/0
+      - API_KEYS=dev-key-123,test-key-456
+      - RATE_LIMIT_RPM=30
+      - PII_ACTION=redact
+    depends_on:
+      - redis
+      - mock-upstream

@@ -1,0 +1,20 @@
+# Core Web & Async Proxy
+fastapi>=0.115.0
+uvicorn[standard]>=0.32.0
+httpx>=0.27.0
+pydantic>=2.9.0
+pydantic-settings>=2.6.0
+
+# Rate Limiting & Audit Storage
+redis>=5.2.0
+aiosqlite>=0.20.0
+
+# Testing & Code Quality
+pytest>=8.3.0
+pytest-asyncio>=0.24.0
+ruff>=0.8.0
+
+# --- Step 4 (Uncomment when adding local ONNX prompt-injection model) ---
+# onnxruntime>=1.19.0
+# transformers>=4.46.0
+# numpy>=1.26.0
